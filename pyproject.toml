@@ -1,0 +1,60 @@
+[project]
+name = "orgintel"
+version = "0.1.0"
+description = "Salesforce org permission-architecture intelligence — MCP server (P1)"
+readme = "README.md"
+authors = [
+    { name = "shaumikp26", email = "123614973+shaumikp26@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=1.2.0",
+    "httpx>=0.27",
+    "pydantic>=2.6",
+    "duckdb>=1.1",
+    "sqlglot>=25.0",
+    "pyyaml>=6.0",
+    "pytz>=2024.1",   # DuckDB needs it to return tz-aware datetimes from TIMESTAMPTZ
+]
+
+[project.optional-dependencies]
+# The P4 agent needs the Anthropic SDK; the MCP server + analysis core do not.
+agent = ["anthropic>=0.69"]
+
+[project.scripts]
+orgintel = "orgintel.server:main"
+orgintel-agent = "orgintel.agent.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "hypothesis>=6.100",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.31,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+disallow_any_unimported = true
+
+[[tool.mypy.overrides]]
+module = ["duckdb", "sqlglot", "sqlglot.*", "yaml"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

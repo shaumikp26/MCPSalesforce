@@ -1,0 +1,71 @@
+{
+  "timestamp": "2026-07-29T02:04:52.759644+00:00",
+  "cases": [
+    {
+      "name": "clean_roles",
+      "passed": true,
+      "metrics": {
+        "purity": 1.0,
+        "detectable_recall": 1.0,
+        "evasive_recall": 0.0,
+        "preservation": 1.0,
+        "base_count_error": 0
+      }
+    },
+    {
+      "name": "noisy_roles",
+      "passed": true,
+      "metrics": {
+        "purity": 1.0,
+        "detectable_recall": 1.0,
+        "evasive_recall": 0.0,
+        "preservation": 1.0,
+        "base_count_error": 0
+      }
+    },
+    {
+      "name": "redundant_pair",
+      "passed": true,
+      "metrics": {
+        "purity": 1.0,
+        "detectable_recall": 1.0,
+        "evasive_recall": 0.0,
+        "preservation": 1.0,
+        "base_count_error": 1
+      }
+    },
+    {
+      "name": "critical_diff",
+      "passed": true,
+      "metrics": {
+        "purity": 1.0,
+        "detectable_recall": 1.0,
+        "evasive_recall": 0.0,
+        "preservation": 1.0,
+        "base_count_error": 0
+      }
+    },
+    {
+      "name": "do_not_consolidate",
+      "passed": true,
+      "metrics": {
+        "purity": 1.0,
+        "detectable_recall": 1.0,
+        "evasive_recall": 0.0,
+        "preservation": 1.0,
+        "base_count_error": 0
+      }
+    },
+    {
+      "name": "sensitive_heavy",
+      "passed": true,
+      "metrics": {
+        "purity": 1.0,
+        "detectable_recall": 1.0,
+        "evasive_recall": 0.0,
+        "preservation": 1.0,
+        "base_count_error": 0
+      }
+    }
+  ]
+}

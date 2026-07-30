@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "orgintel": {
+      "command": "uv",
+      "args": ["run", "orgintel"],
+      "cwd": "."
+    }
+  }
+}

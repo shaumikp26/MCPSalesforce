@@ -1,0 +1,56 @@
+# Sensitivity patterns for describe_object's sensitivity_guess, and the default
+# SetupEntityAccess scope. Kept in config, not hardcoded (bootstrap prompt requirement).
+#
+# Patterns are matched case-insensitively against BOTH the field API name and label.
+# Recall is the priority (a missed SSN field is a security incident) — prefer false
+# positives. `applies_to: null` means any object. severity is advisory metadata.
+
+patterns:
+  - name: ssn
+    pattern: '(ssn|social.?sec|tax.?id|tin\b)'
+    severity: critical
+  - name: dob
+    pattern: '(\bdob\b|date.?of.?birth|birth.?date)'
+    severity: high
+  - name: account_number
+    pattern: '(acct.?(num|no|#)|account.?(num|no|#)|routing|iban|swift)'
+    severity: critical
+  - name: card
+    pattern: '(card.?(num|no|#)|\bpan\b|cvv|cvc|expir)'
+    severity: critical
+  - name: government_id
+    pattern: "(driver.?licen|\\bdl.?(num|no|#)|passport|national.?id)"
+    severity: high
+  - name: compensation
+    pattern: '(salary|compensation|\bcomp\b|wage|payroll|bonus|income)'
+    severity: high
+  - name: contact_pii
+    pattern: '(\bphone\b|mobile|\bemail\b|home.?addr|personal.?addr)'
+    severity: medium
+  - name: health
+    pattern: '(diagnos|\bhealth\b|medical|patient|\bhipaa\b|prescription)'
+    severity: critical
+  - name: credential
+    pattern: '(password|secret|api.?key|token|private.?key)'
+    severity: critical
+
+# Fields whose name reveals nothing but whose contents are sensitive. Encrypted
+# fields are always treated as sensitive regardless of name.
+encrypted_is_sensitive: true
+
+# SetupEntityAccess ingest scope (DESIGN §2.3). The org is 84% ApexClass + 12% ApexPage
+# by row count — 95% noise for RBAC work. Apex is opt-in via scope=setup_entity_access:apex.
+setup_entity_default_types:
+  - CustomPermission
+  - ConnectedApplication
+  - ExternalClientApplication
+  - TabSet
+  - CustomEntityDefinition
+  - FlowDefinition
+  - ExternalDataSource
+  - ServicePresenceStatus
+
+# Usernames matching these become is_service_account=true; the username is then
+# discarded (DESIGN §2.7). Lets P2 avoid flagging integration users as over-privileged.
+service_account_patterns:
+  - '(integration|api.?user|svc|service.?account|system|automation|sfdc|einstein)'
