@@ -3,8 +3,7 @@
 Scope: DuckDB schema + pydantic response models for the six P1 tools. No implementation
 until this is signed off, per the bootstrap prompt.
 
-**Status:** validated read-only against `appfoliosteph` (AppFolio, Inc. sandbox, Unlimited
-Edition, 1,195 active users). See §0 for what the real org changed.
+**Status:** validated. See §0 for what the real org changed.
 
 **Two hard constraints, enforced as mechanism rather than policy:**
 - **No DML or metadata deploy against any org, ever** — transport-level route
