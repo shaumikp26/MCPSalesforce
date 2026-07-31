@@ -79,7 +79,7 @@ name looks sensitive (`mbr_num__c`, `dob_enc__c`) — the gap P3 measured as eva
 
 ```bash
 uv sync --extra agent
-orgintel-agent "snapshot appfoliosteph, then propose a decomposition"   # billable
+orgintel-agent "snapshot <orgalias>, then propose a decomposition"   # billable
 ```
 
 The model call sits behind an `LLM` protocol, so the loop, tool bridge, and judge are all
@@ -97,7 +97,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
     "orgintel": {
       "command": "uv",
       "args": ["run", "orgintel"],
-      "cwd": "/Users/shaumikpathak/Downloads/MCP Salesforce"
+      "cwd": "../MCP Salesforce"
     }
   }
 }
